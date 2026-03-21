@@ -70,3 +70,7 @@ Flujo:
 1. Selecciona un usuario.
 2. Crea una tarea.
 3. La asigna al usuario.
+
+## Diagrama de flujo
+
+![Diagrama de flujo](docs/img/diagrama-flujo.png)
