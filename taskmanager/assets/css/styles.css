@@ -8,29 +8,11 @@ html {
   padding: 0;
 }
 
-/* Paleta de colores */
-:root {
-  --bg: #212529;
-  --text: #f8f9fa;
-  --muted: #adb5bd;
-  --primary: #0d6efd;
-}
-
 /* Base */
 body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: sans-serif;
-  padding: 2rem;
-  line-height: 1.5;
+  font-family: system-ui, sans-serif;
 }
 
 nav a {
-  margin-right: 1rem;
-  color: var(--primary);
   text-decoration: none;
-}
-
-p {
-    color: var(--muted);
 }
