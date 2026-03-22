@@ -1,5 +1,8 @@
-# Tareas en memoria
-tasks = []
+from storage import read_tasks, save_task, save_all_tasks
+
+# Leer todas las tareas desde el archivo
+tasks = read_tasks()
+
 
 # Crear tarea
 def create_task(title, description):
@@ -8,26 +11,46 @@ def create_task(title, description):
         "title": title,
         "description": description,
         "state": "pending",
-        "assigned_to": None
+        "assigned_to": None,
     }
     tasks.append(task)
+    save_task(task)
     return task
+
 
 # Listar tareas
 def list_tasks():
     return tasks
+
+
+# Actualizar tarea completa
+def update_task(task_id, state=None, assigned_to=None):
+    for task in tasks:
+        if task["id"] == task_id:
+            if state is not None:
+                task["state"] = state
+            if assigned_to is not None:
+                task["assigned_to"] = assigned_to
+            save_all_tasks(tasks)
+            return task
+    return None
+
 
 # Asignar tarea
 def assign_task(task_id, user_id):
     for task in tasks:
         if task["id"] == task_id:
             task["assigned_to"] = user_id
+            save_all_tasks(tasks)
             return task
     return None
+
 
 # Actualizar estado de tarea
 def update_state_task(task_id, new_state):
     for task in tasks:
         if task["id"] == task_id:
             task["state"] = new_state
+            save_all_tasks(tasks)
+            return task
     return None

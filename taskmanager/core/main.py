@@ -1,5 +1,9 @@
+from storage import initialize_files
 from users import register_user, list_users
 from tasks import create_task, list_tasks, assign_task, update_state_task
+
+# Inicializar archivos del sistema
+initialize_files()
 
 
 # Desplegar menú
@@ -50,7 +54,7 @@ def show_menu():
 
         elif option == "6":
             task_id = int(input("ID de la tarea: "))
-            state = input("Nuevo estado (pendiente/en progreso/ completada): ")
+            state = input("Nuevo estado (pending/in progress/completed): ")
             task = update_state_task(task_id, state)
             if task:
                 print("Estado actualizado:", task)
@@ -63,5 +67,6 @@ def show_menu():
 
         else:
             print("Opción no válida")
-            
+
+
 show_menu()

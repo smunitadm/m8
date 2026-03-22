@@ -1,5 +1,8 @@
-# Usuarios en memoria
-users = []
+from storage import read_users, save_user
+
+# Leer todos los usuarios desde el archivo
+users = read_users()
+
 
 # Registrar usuario
 def register_user(name, email, role="collaborator"):
@@ -7,11 +10,13 @@ def register_user(name, email, role="collaborator"):
         "id": len(users) + 1,
         "name": name,
         "email": email,
-        "role": role
+        "role": role,
     }
     users.append(user)
+    save_user(user)
     return user
 
-# Listar usuario
+
+# Listar usuarios
 def list_users():
     return users
