@@ -140,10 +140,41 @@ def read_tasks():
 # Actualizar una tarea ya existente
 def update_task(updated_task):
     tasks = read_tasks()
-    for task in tasks:
+    for i, task in enumerate(tasks):
         if task["id"] == updated_task["id"]:
-            task["state"] = updated_task["state"]
-            task["assigned_to"] = updated_task["assigned_to"]
+            tasks[i] = updated_task
             save_all_tasks(tasks)
-            return task
+            return updated_task
     return None
+
+# Actualizar un usuario ya existente
+def update_user(updated_user):
+    users = read_users()
+    for i, user in enumerate(users):
+        if user["id"] == updated_user["id"]:
+            users[i] = updated_user
+            save_all_users(users)
+            return updated_user
+    return None
+
+# Eliminar un usuario por id
+def delete_user(user_id):
+    users = read_users()
+    filtered_users = [user for user in users if user["id"] != user_id]
+
+    if len(filtered_users) == len(users):
+        return False
+
+    save_all_users(filtered_users)
+    return True
+
+# Eliminar una tarea por id
+def delete_task(task_id):
+    tasks = read_tasks()
+    filtered_tasks = [task for task in tasks if task["id"] != task_id]
+
+    if len(filtered_tasks) == len(tasks):
+        return False
+
+    save_all_tasks(filtered_tasks)
+    return True
