@@ -33,3 +33,10 @@ class Tarea:
             "assigned_to": self.assigned_to,
         }
 
+# Clase que representa a un administrador
+class Administrador(Usuario):
+    def __init__(self, user_id, name, email):
+        super().__init__(user_id, name, email, role="administrador")
+
+    def puede_asignar_tareas(self):
+        return True
