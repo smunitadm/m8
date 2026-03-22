@@ -16,29 +16,31 @@
     <!--Formulario de registro-->
     <main class="container col-md-6 col-lg-5 col-xl-4 py-5">
         <h1>Registro</h1>
-        <form>
-            <!-- Nombre de usuario -->
+        <!--Mensaje de formulario-->
+        <div id="register-message"></div>
+        <form id="register-form">
+            <!-- Campo de Nombre de usuario -->
             <div class="mb-3">
-                <label class="form-label">Nombre de usuario</label>
-                <input type="text" class="form-control" required>
+                <label for="register-username" class="form-label">Nombre de usuario</label>
+                <input type="text" id="register-username" class="form-control" required>
             </div>
 
             <!-- Campo de correo electrónico -->
             <div class="mb-3">
-                <label for="">Correo electrónico</label>
-                <input type="email" class="form-control" required>
+                <label for="register-email" class="form-label">Correo electrónico</label>
+                <input type="email" id="register-email" class="form-control" required>
             </div>
 
             <!-- Campo de contraseña -->
             <div class="mb-3">
-                <label for="">Contraseña</label>
-                <input type="password" class="form-control" required>
+                <label for="register-password" class="form-label">Contraseña</label>
+                <input type="password" id="register-password" class="form-control" required>
             </div>
 
             <!-- Campo de confirmar contraseña -->
             <div class="mb-3">
-                <label for="">Confirmar conraseña</label>
-                <input type="password" class="form-control" required>
+                <label for="register-confirm" class="form-label">Confirmar contraseña</label>
+                <input type="password" id="register-confirm" class="form-control" required>
             </div>
 
             <!-- Botón de envío -->
@@ -47,6 +49,8 @@
         <!-- Enlace a inicio de sesión -->
         <p class="mt-3 text-center text-secondary">¿Ya tienes una cuenta? <a href="login.html">Iniciar sesión</a></p>
     </main>
+
+    <script src="./assets/js/script.js"></script>
 </body>
 
 </html>
