@@ -1,3 +1,5 @@
+Soledad Munita Del Mauro
+
 # Gestor de Tareas Colaborativo
 
 Sistema colaborativo de gestión de tareas desarrollado con Python y Django.
