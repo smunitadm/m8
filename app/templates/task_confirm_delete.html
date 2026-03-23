@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous"
+    >
+    <title>Eliminar tarea</title>
+</head>
+<body>
+    <main class="container col-md-8 col-lg-6 py-5">
+        <h1>Eliminar tarea</h1>
+        <p>¿Seguro que deseas eliminar la tarea <strong>{{ task.title }}</strong>?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Eliminar</button>
+            <a class="btn btn-outline-light" href="{% url 'task_list' %}">Cancelar</a>
+        </form>
+    </main>
+</body>
+</html>
