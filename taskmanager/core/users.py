@@ -1,11 +1,22 @@
 from storage import read_users, save_user
+from validation import (
+    validate_required,
+    validate_email,
+    validate_role,
+    validate_unique_email,
+)
 
-# Leer todos los usuarios desde el archivo
+# Leer usuarios desde el archivo
 users = read_users()
 
 
-# Registrar usuario
+# Registrar usuario con validaciones
 def register_user(name, email, role="collaborator"):
+    validate_required(name, "El nombre")
+    validate_email(email)
+    validate_role(role)
+    validate_unique_email(users, email)
+
     user = {
         "id": len(users) + 1,
         "name": name,
