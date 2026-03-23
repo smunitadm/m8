@@ -37,3 +37,24 @@ El objetivo principal del proyecto fue aplicar conceptos de desarrollo backend c
 ### Formulario de tarea
 ![Formulario de tarea 1](img/task-form1.png)
 ![Formulario de tarea 1](img/task-form2.png)
+
+## Resultados y métricas alcanzadas
+
+Durante el desarrollo del proyecto se logró implementar:
+
+- Registro de usuarios con Django Authentication.
+- Inicio y cierre de sesión con control de acceso.
+- Definición de roles base: administrador y colaborador.
+- Modelo de proyectos con colaboradores asociados.
+- CRUD completo de tareas con Django ORM.
+- Formularios integrados con validación de Django.
+- Vistas protegidas para usuarios autenticados.
+- Interfaz web simple y funcional con Bootstrap.
+
+### Métricas del proyecto
+
+- 3 modelos principales del dominio: perfil de usuario, proyecto y tarea.
+- 4 operaciones CRUD implementadas para tareas: crear, listar, editar y eliminar.
+- 2 roles base definidos para el sistema.
+- 5 vistas funcionales principales para la gestión del flujo.
+- 1 sistema de autenticación integrado con registro y login.
