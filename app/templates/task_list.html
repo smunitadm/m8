@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
 <head>
@@ -9,6 +10,7 @@
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
         crossorigin="anonymous"
     >
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
     <title>Tareas</title>
 </head>
 <body>
@@ -20,6 +22,9 @@
             </div>
 
             <div>
+                {% if is_admin %}
+                    <a class="btn btn-outline-info me-2" href="{% url 'user_list' %}">Usuarios</a>
+                {% endif %}
                 <a class="btn btn-outline-light me-2" href="{% url 'project_create' %}">Nuevo proyecto</a>
                 <a class="btn btn-primary" href="{% url 'task_create' %}">Nueva tarea</a>
             </div>
@@ -62,7 +67,11 @@
                             <td>{{ task.due_date|default:"Sin fecha" }}</td>
                             <td>
                                 <a class="btn btn-sm btn-outline-primary" href="{% url 'task_update' task.pk %}">Editar</a>
-                                <a class="btn btn-sm btn-outline-warning" href="{% url 'task_assign' task.pk %}">Asignar</a>
+
+                                {% if is_admin %}
+                                    <a class="btn btn-sm btn-outline-warning" href="{% url 'task_assign' task.pk %}">Asignar</a>
+                                {% endif %}
+
                                 <a class="btn btn-sm btn-outline-danger" href="{% url 'task_delete' task.pk %}">Eliminar</a>
                             </td>
                         </tr>
@@ -75,5 +84,7 @@
             </table>
         </div>
     </main>
+
+    <script src="{% static 'assets/js/script.js' %}"></script>
 </body>
 </html>

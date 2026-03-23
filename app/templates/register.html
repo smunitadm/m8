@@ -4,30 +4,47 @@
 
 <head>
     <meta charset="UTF-8">
+
+    <!-- Hace que el diseño se adapte bien a celular, tablet y escritorio -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-        crossorigin="anonymous">
-    <!-- CSS -->
+        crossorigin="anonymous"
+    >
+
+    <!-- CSS propio del proyecto -->
     <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+
     <title>Registro | Gestor de Tareas Colaborativo</title>
 </head>
 
 <body>
-    <!-- Formulario para registrar un nuevo usuario -->
+    <!-- Contenedor principal del formulario de registro -->
     <main class="container col-md-6 col-lg-5 col-xl-4 py-5">
         <h1>Registro</h1>
 
-        <!-- Formulario de Django para registro -->
-        <form method="post">
-            <!-- Token de seguridad obligatorio para POST -->
+        <!--
+            id="register-form" es importante porque el script de JavaScript
+            lo usa para encontrar este formulario y validarlo
+        -->
+        <form id="register-form" method="post">
+            <!-- Token de seguridad obligatorio en formularios POST de Django -->
             {% csrf_token %}
+
+            <!--
+                Aquí el JavaScript mostrará mensajes de error o validación
+                antes de enviar el formulario
+            -->
+            <div id="register-message" class="mb-3"></div>
 
             <!-- Renderizado automático de los campos del formulario -->
             {{ form.as_p }}
 
-            <!-- Botón de envío -->
+            <!-- Botón para enviar el registro -->
             <button type="submit" class="btn btn-primary w-100">Registrarse</button>
         </form>
 
@@ -37,7 +54,7 @@
         </p>
     </main>
 
-    <!-- JavaScript -->
+    <!-- JavaScript con las validaciones del formulario -->
     <script src="{% static 'assets/js/script.js' %}"></script>
 </body>
 

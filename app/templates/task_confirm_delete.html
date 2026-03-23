@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
 <head>
@@ -9,6 +10,7 @@
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
         crossorigin="anonymous"
     >
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
     <title>Eliminar tarea</title>
 </head>
 <body>
@@ -22,5 +24,7 @@
             <a class="btn btn-outline-light" href="{% url 'task_list' %}">Cancelar</a>
         </form>
     </main>
+
+    <script src="{% static 'assets/js/script.js' %}"></script>
 </body>
 </html>

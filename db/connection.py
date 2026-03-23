@@ -1,10 +1,10 @@
 import psycopg
 
 DB_CONFIG = {
-    "dbname": "taskmanager_db",
+    "dbname": "m8",
     "user": "postgres",
-    "password": "postgres",
-    "host": "localhost",
+    "password": "310728",
+    "host": "127.0.0.1",
     "port": "5432",
 }
 
