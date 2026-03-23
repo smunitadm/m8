@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+    <title>Gestor de Tareas Colaborativo</title>
+</head>
+
+<body>
+    <!-- Encabezado -->
+    <header class="container py-3 border-bottom">
+        <h1 class="h4">Gestor de Tareas Colaborativo</h1>
+
+        <!-- Navegación -->
+        <nav>
+            <a class="me-3" href="index.html">Inicio</a>
+            <a class="me-3" href="login.html">Iniciar sesión</a>
+            <a href="register.html">Registro</a>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container py-3 border-bottom">
+        <h2 class="h5">Organiza tareas de tu equipo</h2>
+        <p class="text-secondary">
+            Asigna tareas a usuarios y haz seguimiento del trabajo de forma simple.
+        </p>
+
+        <!-- Gestión -->
+        <section>
+            <!-- Usuarios -->
+            <article>
+                <h3 class="h6">Usuarios</h3>
+                <p class="text-secondary">Visualizar usuarios registrados.</p>
+            </article>
+
+            <!-- Tareas -->
+            <article>
+                <h3 class="h6">Tareas</h3>
+                <p class="text-secondary">Crear y asignar tareas.</p>
+            </article>
+
+            <!-- Seguimiento -->
+            <article>
+                <h3 class="h6">Seguimiento</h3>
+                <p class="text-secondary">Ver progreso del equipo.</p>
+            </article>
+        </section>
+    </main>
+
+<script src="{% static 'assets/js/script.js' %}"></script>
+</body>
+
+</html>

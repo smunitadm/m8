@@ -1,0 +1,18 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+}
+
+/* Base */
+body {
+  font-family: system-ui, sans-serif;
+}
+
+nav a {
+  text-decoration: none;
+}
